@@ -1,0 +1,62 @@
+services:
+
+postgres:
+  image: postgres:16-alpine
+  container_name: checkout-postgres
+  environment:
+    POSTGRES_USER: postgres
+    POSTGRES_PASSWORD: password
+    POSTGRES_DB: checkout_db
+  ports:
+    - "5442:5432"
+  volumes:
+    - postgres_data:/var/lib/postgresql/data
+  healthcheck:
+    test: ["CMD-SHELL", "pg_isready -U checkout_user -d checkout_db"]
+    interval: 10s
+    timeout: 5s
+    retries: 5cle
+
+  payment-mock:
+    image: wiremock/wiremock:latest
+    container_name: payment_wiremock
+    ports:
+      - "8081:8080"  # Mapeia a porta 8080 do container para a porta 8080 do host
+    volumes:
+      # Mapeia sua pasta local para a pasta onde o Wiremock busca mappings
+      - ./wiremock/payment:/home/wiremock
+    command: ["--global-response-templating", "--verbose"]  # Habilita o templating global para todas as respostas
+    healthcheck:
+      test: ["CMD", "wget", "--quiet", "--spider", "http://localhost:8080/__admin/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+
+  order-mock:
+    image: wiremock/wiremock:latest
+    container_name: order_wiremock
+    volumes:
+      - ./wiremock/order:/home/wiremock
+    ports:
+      - "8083:8080" 
+    command: ["--local-response-templating"]
+    healthcheck:
+      test: ["CMD", "wget", "--quiet", "--spider", "http://localhost:8080/__admin/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  inventory-mock:
+    image: wiremock/wiremock:latest
+    container_name: inventory_wiremock
+    volumes:
+      - ./wiremock/inventory:/home/wiremock
+    ports:
+      - "8082:8080" 
+    command: ["--local-response-templating"]
+    healthcheck:
+      test: ["CMD", "wget", "--quiet", "--spider", "http://localhost:8080/__admin/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3

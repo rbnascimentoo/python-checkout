@@ -1,0 +1,62 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# --- Ambientes Virtuais ---
+# O uv cria a pasta .venv por padrão
+.venv/
+venv/
+ENV/
+env/
+
+# --- Ferramentas de Linting/Type Checking ---
+.mypy_cache/
+.dmypy.json
+dmypy.json
+.pytest_cache/
+.ruff_cache/
+.hypothesis/
+.coverage
+htmlcov/
+
+# --- uv / Astral ---
+# O arquivo uv.lock DEVE ser commitado para garantir reprodutibilidade, 
+# mas se você estiver criando uma biblioteca (package), alguns preferem ignorar.
+# Para aplicações, mantenha o lock no Git.
+# .python-version pode ser ignorado se você não quiser forçar a versão nos outros.
+# .python-version
+
+# --- IDEs ---
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# --- OS ---
+.DS_Store
+Thumbs.db
+
+# --- Variáveis de Ambiente ---
+.env
+.venv
+*.env
